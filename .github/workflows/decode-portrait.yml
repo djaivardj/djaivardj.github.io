@@ -1,0 +1,38 @@
+name: Decode portrait JPEG
+
+on:
+  push:
+    paths:
+      - ".github/portrait/aivar-dzhabbarov.jpg.b64"
+      - ".github/workflows/decode-portrait.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  decode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode JPEG and commit
+        run: |
+          set -euo pipefail
+          base64 -d .github/portrait/aivar-dzhabbarov.jpg.b64 > aivar-dzhabbarov.jpg
+          cp aivar-dzhabbarov.jpg portrait.jpg
+          python3 - <<'PY'
+          from pathlib import Path
+          b = Path("aivar-dzhabbarov.jpg").read_bytes()
+          assert b[:3] == b"\xff\xd8\xff", b[:20]
+          assert b"Exif" not in b
+          print("jpeg ok", len(b))
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add aivar-dzhabbarov.jpg portrait.jpg
+          if git diff --cached --quiet; then
+            echo "No JPEG changes"
+            exit 0
+          fi
+          git commit -m "Add EXIF-stripped portrait JPEGs for the academic site"
+          git push

@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+        xmlns:xhtml="http://www.w3.org/1999/xhtml"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://djaivardj.github.io/</loc>
     <lastmod>2026-11-26</lastmod>
@@ -8,6 +9,11 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://djaivardj.github.io/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://djaivardj.github.io/ru/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://djaivardj.github.io/"/>
+    <image:image>
+      <image:loc>https://djaivardj.github.io/aivar-dzhabbarov.jpg</image:loc>
+      <image:title>Джаббаров Айвар Джелилович</image:title>
+      <image:caption>Джаббаров Айвар Джелилович — портрет</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://djaivardj.github.io/ru/</loc>
@@ -16,5 +22,10 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://djaivardj.github.io/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://djaivardj.github.io/ru/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://djaivardj.github.io/"/>
+    <image:image>
+      <image:loc>https://djaivardj.github.io/aivar-dzhabbarov.jpg</image:loc>
+      <image:title>Джаббаров Айвар Джелилович</image:title>
+      <image:caption>Джаббаров Айвар Джелилович — портрет</image:caption>
+    </image:image>
   </url>
 </urlset>
